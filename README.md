@@ -174,8 +174,9 @@ All the properties are omittable, and if omitted, a default value will be applie
 |**property**|**default**|**description**|
 |---|---|---|
 |`useExternalCalendarModule`| false | Set to `true` to use the old notification-based system with external calendar modules. Set to `false` for self-contained operation. |
-|`calendars` | [] | Array of calendar configurations for self-contained mode. Each calendar object can have: `name`, `url`, `color`, `fetchInterval`, `maximumEntries`, `maximumNumberOfDays`, `pastDaysCount`, `broadcastPastEvents`, `excludedEvents`, `auth`, `selfSignedCert` |
+|`calendars` | [] | Array of calendar configurations for self-contained mode. Each calendar object can have: `name`, `url`, `color`, `fetchInterval`, `recoveryInterval`, `maximumEntries`, `maximumNumberOfDays`, `pastDaysCount`, `broadcastPastEvents`, `excludedEvents`, `auth`, `selfSignedCert` |
 |`fetchInterval`| 60000 | Default fetch interval in milliseconds for all calendars. Can be overridden per calendar. |
+|`recoveryInterval`| 1800000 | Retry interval in milliseconds after max fetch retries are exhausted. Prevents transient network/calendar outages from permanently stopping updates. Can be overridden per calendar. |
 |`maximumEntries`| 10 | Default maximum number of events to fetch per calendar. Can be overridden per calendar. |
 |`maximumNumberOfDays`| 365 | Default maximum number of days in the future to fetch events. Can be overridden per calendar. |
 |`pastDaysCount`| 0 | Default number of days in the past to include events. Can be overridden per calendar. |
@@ -188,6 +189,7 @@ Each calendar in the `calendars` array can have these properties:
 - `url`: iCal/CalDAV URL (supports webcal://, http://, https://)
 - `color`: Color for events from this calendar (CSS color value)
 - `fetchInterval`: How often to fetch this calendar (milliseconds)
+- `recoveryInterval`: How often to retry after max fetch retries are exhausted
 - `maximumEntries`: Max events to fetch from this calendar
 - `maximumNumberOfDays`: Max days in future to fetch
 - `pastDaysCount`: How many days in past to include

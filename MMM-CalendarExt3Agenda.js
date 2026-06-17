@@ -48,6 +48,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     // NEW: Self-contained calendar fetching options
     calendars: [], // Array of calendar configurations
     fetchInterval: 60000, // Default fetch interval (1 minute)
+    recoveryInterval: 30 * 60 * 1000, // Retry interval after max fetch retries are exhausted
     maximumEntries: 10,
     maximumNumberOfDays: 365,
     pastDaysCount: 0,
@@ -736,6 +737,7 @@ Module.register('MMM-CalendarExt3Agenda', {
       instanceId: this.activeConfig.instanceId,
       calendars: this.activeConfig.calendars,
       fetchInterval: this.activeConfig.fetchInterval,
+      recoveryInterval: this.activeConfig.recoveryInterval,
       maximumEntries: this.activeConfig.maximumEntries,
       maximumNumberOfDays: this.activeConfig.maximumNumberOfDays,
       pastDaysCount: this.activeConfig.pastDaysCount,

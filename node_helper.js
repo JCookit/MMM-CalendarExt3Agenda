@@ -55,6 +55,7 @@ module.exports = NodeHelper.create({
 				calendarId: calendarId,
 				name: calendar.name || this.getCalendarName(calendar.url),
 				fetchInterval: calendar.fetchInterval || config.fetchInterval || 60000,
+				recoveryInterval: calendar.recoveryInterval || config.recoveryInterval || 30 * 60 * 1000,
 				maximumEntries: calendar.maximumEntries || config.maximumEntries || 10,
 				maximumNumberOfDays: calendar.maximumNumberOfDays || config.maximumNumberOfDays || 365,
 				pastDaysCount: calendar.pastDaysCount || config.pastDaysCount || 0,
@@ -845,7 +846,12 @@ class CalendarFetcher {
 		this.clearTimer();
 		
 		if (this.retryCount >= this.maxRetries) {
-			Log.error(`[CalendarFetcher] Max retries reached for ${this.config.name}`);
+			const delay = this.config.recoveryInterval || this.config.fetchInterval || 30 * 60 * 1000;
+			Log.error(`[CalendarFetcher] Max retries reached for ${this.config.name}; retrying recovery fetch in ${delay/1000}s`);
+
+			this.reloadTimer = setTimeout(() => {
+				this.fetchCalendar();
+			}, delay);
 			return;
 		}
 
