@@ -440,17 +440,10 @@ class CalendarFetcher {
 	parseEventDate(eventDate) {
 		if (!eventDate) return null;
 		
-		// Handle timezone-aware Date objects from node-ical (DST fix)
-		if (eventDate && typeof eventDate === 'object' && eventDate.tz && typeof eventDate.tz === 'string') {
-			// Extract date/time components and create in the specified timezone
-			const year = eventDate.getFullYear();
-			const month = eventDate.getMonth();
-			const date = eventDate.getDate();
-			const hour = eventDate.getHours();
-			const minute = eventDate.getMinutes();
-			const second = eventDate.getSeconds();
-			
-			return moment.tz([year, month, date, hour, minute, second], eventDate.tz);
+		// Preserve explicit UTC instants from node-ical. Rebuilding from local
+		// clock fields would double-shift UTC events when displayed locally.
+		if (eventDate && typeof eventDate === 'object' && eventDate.tz === 'UTC') {
+			return moment.utc(eventDate);
 		}
 		
 		// Handle Microsoft custom timezone - check the raw event data for the problematic timezone
@@ -464,6 +457,19 @@ class CalendarFetcher {
 			return localMoment;
 		}
 		
+		// Handle timezone-aware Date objects from node-ical (DST fix)
+		if (eventDate && typeof eventDate === 'object' && eventDate.tz && typeof eventDate.tz === 'string') {
+			// Extract date/time components and create in the specified timezone
+			const year = eventDate.getFullYear();
+			const month = eventDate.getMonth();
+			const date = eventDate.getDate();
+			const hour = eventDate.getHours();
+			const minute = eventDate.getMinutes();
+			const second = eventDate.getSeconds();
+
+			return moment.tz([year, month, date, hour, minute, second], eventDate.tz);
+		}
+
 		try {
 			// First attempt normal parsing
 			const parsed = moment(eventDate);
