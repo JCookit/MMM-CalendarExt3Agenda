@@ -38,6 +38,7 @@
     fetchInterval: 300000, // Default: 5 minutes
     maximumEntries: 10,
     maximumNumberOfDays: 30,
+    maxNumberOfAgendaLines: 22, // Approximate visual line budget to prevent overlap
     pastDaysCount: 1,
     broadcastPastEvents: true,
     

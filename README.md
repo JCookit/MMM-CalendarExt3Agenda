@@ -120,7 +120,8 @@ More advanced self-contained configuration:
     ],
     fetchInterval: 60000, // Default for all calendars
     maximumEntries: 10,
-    maximumNumberOfDays: 365
+    maximumNumberOfDays: 365,
+    maxNumberOfAgendaLines: 22 // Approximate visual line budget; use null for no limit
   }
 }
 ```
@@ -225,7 +226,8 @@ Each calendar in the `calendars` array can have these properties:
 |`showMiniMonthCalendar` | true | Show mini monthly calendar of this month. |
 |`miniMonthTitleOptions` | { month: 'long', year: 'numeric' } | Title of month calendar (e.g. Aug. 2022) |
 |`miniMonthWeekdayOptions` | { weekday: 'short' } | A name of weekday of month calendar (e.g. Mon) |
-|`onlyEventDays` | 0 | `0` or `false` show empty days, `N:Integer bigger than 0` will show `N` days which have event(s) in that day.|
+|`onlyEventDays` | 0 | `0` or `false` show empty days, `N:Integer bigger than 0` will show `N` days which have event(s) in that day. |
+|`maxNumberOfAgendaLines` | 22 | Approximate maximum number of visual lines to render in the agenda. Date headers count as one line; event titles count as one line; timed event locations count as one additional line. Set to `null` for no line budget. |
 |`skipDuplicated` | true | On `true`, duplicated events(same title, same start/end) from any calendars will be skipped except one. |
 |`relativeNamedDayOptions`| { style: 'long' } | A name of the relative name (e.g. "Today" or "In 2 days" |
 

@@ -43,7 +43,7 @@ Module.register('MMM-CalendarExt3Agenda', {
     weekends: [],
     skipDuplicated: true,
     relativeNamedDayStyle: "narrow", // "narrow" or "short" or "long"
-    maxNumberOfAgendaLines: null, // Maximum number of visual lines to display in agenda (null = no limit)
+    maxNumberOfAgendaLines: 22, // Approximate maximum visual lines to display in agenda (null = no limit)
 
     // NEW: Self-contained calendar fetching options
     calendars: [], // Array of calendar configurations

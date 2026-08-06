@@ -52,6 +52,7 @@ Your module now supports self-contained calendar fetching! Here's how to configu
     fetchInterval: 60000, // Default fetch interval
     maximumEntries: 10,
     maximumNumberOfDays: 365,
+    maxNumberOfAgendaLines: 22, // Approximate visual line budget; use null for no limit
     pastDaysCount: 1, // Show events from 1 day ago
     broadcastPastEvents: true,
     excludedEvents: [],
@@ -135,6 +136,7 @@ And you still need the separate calendar module:
 - `fetchInterval`: Default fetch interval for all calendars
 - `maximumEntries`: Default max entries
 - `maximumNumberOfDays`: Default max days
+- `maxNumberOfAgendaLines`: Approximate visual line budget for the agenda; set to `null` for no limit
 - `pastDaysCount`: Default past days
 - `broadcastPastEvents`: Default past events setting
 - `excludedEvents`: Default excluded events
