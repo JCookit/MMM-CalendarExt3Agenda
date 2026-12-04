@@ -31,6 +31,7 @@ This is a sibling module of `[MMM-CalendarExt3](https://github.com/MMRIZE/MMM-Ca
 
 ### Main Features
 - locale-aware calendar
+- Recurring appointments show their location and description only on the first visible instance, freeing agenda lines for more events.
 - customizing events: filtering, transforming
 - multi-instance available. You don't need to copy and rename the module. Just add one more configuration in your `config.js`.
 - **Self-contained calendar fetching** (NEW!)

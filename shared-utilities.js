@@ -255,7 +255,7 @@ const renderEventJournal = (event, { useSymbol, eventTimeOptions, eventDateOptio
  * @param {Date} tm
  * @returns HTMLElement event DOM
  */
-const renderEventAgenda = (event, {useSymbol, eventTimeOptions, locale, useIconify}, tm = new Date())=> {
+const renderEventAgenda = (event, {useSymbol, eventTimeOptions, locale, useIconify, showLocation = true, showDescription = true}, tm = new Date())=> {
   let e = renderEventDefault(event)
 
   let headline = document.createElement('div')
@@ -288,14 +288,18 @@ const renderEventAgenda = (event, {useSymbol, eventTimeOptions, locale, useIconi
   title.innerHTML = event.title
   headline.appendChild(title)
   e.appendChild(headline)
-  let description = document.createElement('div')
-  description.classList.add('description')
-  description.innerHTML = event.description || ''
-  e.appendChild(description)
-  let location = document.createElement('div')
-  location.classList.add('location')
-  location.innerHTML = event.location || ''
-  e.appendChild(location)
+  if (showDescription) {
+    let description = document.createElement('div')
+    description.classList.add('description')
+    description.innerHTML = event.description || ''
+    e.appendChild(description)
+  }
+  if (showLocation) {
+    let location = document.createElement('div')
+    location.classList.add('location')
+    location.innerHTML = event.location || ''
+    e.appendChild(location)
+  }
 
   return e
 }

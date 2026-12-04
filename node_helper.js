@@ -701,6 +701,8 @@ class CalendarFetcher {
 		const isFullDay = this.isFullDayEvent(event, startDate, endDate);
 		
 		const eventObj = {
+			uid: event.uid,
+			calendarId: this.config.calendarId,
 			title: event.summary || 'No Title',
 			startDate: startDate.format("x"),
 			endDate: endDate.format("x"),

@@ -438,6 +438,18 @@ Module.register('MMM-CalendarExt3Agenda', {
       
       let currentLineCount = 0
       const maxLines = options.maxNumberOfAgendaLines
+      const visibleRecurringEvents = new Set()
+      const recurringKey = (event) => event.recurringEvent && event.uid
+        ? JSON.stringify([event.calendarId ?? event.url ?? event.calendarName, event.uid])
+        : null
+      const showDetails = (event) => {
+        const key = recurringKey(event)
+        return !event.isFullday && (key === null || !visibleRecurringEvents.has(key))
+      }
+      const detailLines = (event) => showDetails(event)
+        ? Number(Boolean(event.location && event.location.trim()))
+          + Number(Boolean(event.description && event.description.trim()))
+        : 0
       
       for (const [i, date] of dateIndex.entries()) {
         let tm = new Date(date)
@@ -465,13 +477,11 @@ Module.register('MMM-CalendarExt3Agenda', {
         } else {
           // Check if we have room for day header + first event
           let firstEventLines = 1 // Day header
-          let allEvents = [...fevs, ...sevs] // Combine all events for this day
+          let allEvents = [...fevs, ...sevs].filter(ev => !ev.skip) // Visible candidates for this day
           if (allEvents.length > 0) {
             let firstEvent = allEvents[0]
             firstEventLines += 1 // First event line
-            if (!firstEvent.isFullday && firstEvent.location && firstEvent.location.trim() !== '') {
-              firstEventLines += 1 // Location line for first event
-            }
+            firstEventLines += detailLines(firstEvent)
           }
           
           // If we can't fit the day header + first event, skip this entire day
@@ -496,10 +506,8 @@ Module.register('MMM-CalendarExt3Agenda', {
             if (e?.skip) continue
             
             // Calculate lines needed for this event
-            let eventLines = 1 // Event line
-            if (key === 'single' && e.location && e.location.trim() !== '') {
-              eventLines += 1 // Location line
-            }
+            let eventLines = 1 + detailLines(e)
+            const detailsVisible = showDetails(e)
             
             // Check if we have room for this complete event
             if (maxLines && currentLineCount + eventLines > maxLines) {
@@ -511,8 +519,12 @@ Module.register('MMM-CalendarExt3Agenda', {
               eventTimeOptions: options.eventTimeOptions,
               locale: options.locale,
               useIconify: options.useIconify,
+              showLocation: detailsVisible,
+              showDescription: detailsVisible,
             }, tm)
             tDom.appendChild(ev)
+            const seriesKey = recurringKey(e)
+            if (seriesKey !== null) visibleRecurringEvents.add(seriesKey)
             
             // Count the lines we just added
             currentLineCount += eventLines
